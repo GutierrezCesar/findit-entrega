@@ -1,0 +1,40 @@
+{
+  "name": "findit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test:find25": "playwright test --config tests/find25.config.mjs",
+    "test:find26": "node --test src/features/auth/operaciones.test.js src/features/auth/sesionEvento.test.js tests/find26-migrations.test.mjs && playwright test --config tests/find26-auth.config.mjs",
+    "test:find27": "playwright test --config tests/find27.config.mjs",
+    "test:find27:usabilidad": "playwright test --config tests/find27-usabilidad.config.mjs",
+    "test:find27:integracion": "playwright test --config tests/find27-integracion.config.mjs",
+    "test:find32": "playwright test --config tests/find32.config.mjs",
+    "test:config": "node --test tests/supabase-local.test.mjs supabase/tests/find36_instancia.test.mjs",
+    "test:find36:preparar": "node supabase/tests/find36_cuentas.mjs && node supabase/tests/find36_reporte_privado.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "supabase": "^3.5.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}

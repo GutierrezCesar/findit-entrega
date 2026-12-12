@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicar un objeto · FindIt</title>
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <header><a href="#home" class="marca"><img src="../../../public/icons/findit.svg" alt="">FindIt</a><span>Campus / Estudiante</span></header>
+  <main>
+    <nav aria-label="Secciones"><a href="#home">Home</a><a href="#publicar">Publicar un objeto</a><a href="#mis">Mis publicaciones</a></nav>
+    <section id="publicar">
+      <h1 tabindex="-1">Publicar un objeto</h1>
+      <p>Cuenta qué pasó y dónde. Al publicar podrás ver avisos parecidos.</p>
+      <form id="formulario">
+        <label>Tipo de publicación<select name="tipo"><option value="perdido">Perdí un objeto</option><option value="encontrado">Encontré un objeto</option></select></label>
+        <label>Nombre del objeto<input required name="titulo" maxlength="80" placeholder="Ej. Mochila azul"></label>
+        <label>Fecha<input required type="date" name="fecha"></label>
+        <label>Descripción<textarea required name="descripcion" maxlength="500" rows="3" placeholder="Describe el objeto y el lugar."></textarea></label>
+        <button>Publicar ahora</button><span id="estado" role="status"></span>
+      </form>
+    </section>
+    <section id="resultado" hidden>
+      <h1 tabindex="-1">Tu aviso ya está en Home</h1><p id="resumen"></p>
+      <h2 id="titulo-similares"></h2><div id="similares" class="tarjetas"></div>
+      <a class="enlace" href="#mis">Ver mis publicaciones</a>
+    </section>
+    <section id="listado" hidden><h1 tabindex="-1"></h1><div id="avisos" class="tarjetas"></div></section>
+    <dialog id="chat" aria-labelledby="persona"><form method="dialog"><button aria-label="Cerrar chat">×</button></form>
+      <h2 id="persona"></h2><p id="tema"></p><div id="mensajes" aria-live="polite"></div>
+      <form id="escribir"><label>Mensaje de prueba<input required id="mensaje" maxlength="500"></label><button>Enviar</button></form>
+    </dialog>
+    <footer>Demo con datos ficticios · Los avisos se conservan en esta pestaña.</footer>
+  </main>
+  <script type="module" src="./demo.mjs"></script>
+</body>
+</html>

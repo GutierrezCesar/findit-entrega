@@ -1,0 +1,5 @@
+.recovery-page .login-content h2 { letter-spacing: -.03em; overflow-wrap: anywhere; }
+.recovery-page .login-submit:disabled,
+.recovery-page .login-links button:disabled { opacity: .6; cursor: wait; }
+.recovery-page .login-links button { min-height: 44px; font-size: 14px; }
+.recovery-page .field-hint { margin-top: 6px; }

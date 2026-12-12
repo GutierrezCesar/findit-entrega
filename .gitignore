@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+test-results/
+# Supabase CLI - archivos locales
+/supabase/.branches/
+/supabase/.temp/
+# Archivos de respaldo locales
+supabase/config.jsonc.bak

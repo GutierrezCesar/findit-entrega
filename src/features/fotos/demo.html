@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foto del reporte · FindIt</title>
+<style>body{font:1rem/1.5 system-ui;background:#faf8ef;color:#173e36;margin:3rem auto;padding:1rem;max-width:32rem}label,button{display:block;margin:1rem 0}img{display:block;max-width:100%;max-height:16rem}button{font:inherit;padding:.6rem 1rem}</style>
+<strong>FindIt</strong><h1>Foto del reporte</h1><p>Reporte de prueba R-01 · Cuaderno azul. Demo local con límite de ejemplo de 5 MiB, JPEG o PNG.</p><label>Seleccionar foto <input type="file" accept="image/jpeg,image/png" multiple></label><img alt="Vista previa de la foto" hidden><label><input type="checkbox"> Simular fallo de la próxima subida</label><button>Guardar foto</button><p role="status"></p>
+<script type="module">
+import {elegirFoto, adjuntarFoto} from './foto.mjs';
+const archivo=document.querySelector('[type=file]'), imagen=document.querySelector('img'), mensaje=document.querySelector('[role=status]'), boton=document.querySelector('button'), fallo=document.querySelector('[type=checkbox]');
+const limites={maxBytes:5*1024*1024,tipos:['image/jpeg','image/png']};
+let url;
+archivo.onchange=()=>{if(url)URL.revokeObjectURL(url);imagen.hidden=true;imagen.removeAttribute('src');mensaje.textContent='';boton.disabled=false;
+try{const foto=elegirFoto(archivo.files,limites);if(foto){url=URL.createObjectURL(foto);imagen.src=url;imagen.hidden=false;}}
+catch(e){mensaje.textContent=e.message;boton.disabled=true;}};
+boton.onclick=async()=>{boton.disabled=true;archivo.disabled=true;mensaje.textContent='Guardando…';
+try{const id=await adjuntarFoto('R-01',archivo.files,limites,async id=>{await new Promise(r=>setTimeout(r,300));if(fallo.checked){fallo.checked=false;throw Error('Falló la subida. El reporte R-01 se conserva.');}return id;});mensaje.textContent=id?'Foto asociada al reporte '+id+' en la demo.':'Reporte sin foto.';boton.textContent='Guardar foto';}
+catch(e){mensaje.textContent=e.message;boton.textContent='Reintentar';}finally{boton.disabled=false;archivo.disabled=false;}};
+</script></html>

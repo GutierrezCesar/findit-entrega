@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FindIt · Presentación móvil</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e9eee3; color: #123e34; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1040px; min-height: 100svh; margin: auto; padding: 32px; display: grid; grid-template-columns: 1fr auto; gap: 8vw; align-items: center; }
+    h1 { margin: 0 0 16px; font: 400 clamp(44px,6vw,78px)/1 Georgia, serif; }
+    h2 { margin: 32px 0 6px; font-size: 18px; }
+    p { max-width: 38ch; margin: 0; }
+    small { display: block; margin-top: 32px; color: #425a4e; }
+    iframe { display: block; width: 410px; height: min(866px, 92svh); border: 9px solid #193e34; border-radius: 33px; background: white; box-shadow: 0 14px 50px #163a291c; }
+    @media(max-width: 740px) {
+      main { display: block; padding: 0; }
+      section { display: none; }
+      iframe { width: 100%; height: 100svh; border: none; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-label="Recorridos de demostración">
+      <h1>FindIt móvil</h1>
+      <p>Recuperación de objetos en el campus.</p>
+      <h2>Como estudiante</h2>
+      <p>Busca la mochila azul, abre su ficha y solicita recuperarla con un detalle privado.</p>
+      <h2>Como administrador</h2>
+      <p>Cambia de perfil en el prototipo. Revisa la solicitud y registra la devolución del objeto.</p>
+      <small>Demostración con datos ficticios.</small>
+    </section>
+    <iframe title="Aplicativo móvil de FindIt" src="index.html"></iframe>
+  </main>
+</body>
+</html>

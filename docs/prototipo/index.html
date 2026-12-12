@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
+<title>FindIt · Objetos del campus</title>
+<style>
+:root{--pine:#123e34;--ink:#153a32;--mid:#496056;--line:#cbd4c8;--paper:#f7f6ef;--pale:#e8efdf;--lime:#d9ef88;--white:#fffefa;--warn:#774c23;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 system-ui,-apple-system,sans-serif;color:var(--ink)}a{color:inherit}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button,.btn{border:1px solid transparent;border-radius:6px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;min-height:44px;color:var(--ink);font-weight:650;background:transparent}button:hover,.btn:hover{filter:brightness(.94);text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2478ad;outline-offset:3px}.primary{background:var(--pine);color:white}.accent{background:var(--lime);color:var(--ink)}.secondary{border-color:var(--line);background:var(--white)}.link{padding:4px 0;color:var(--pine);text-decoration:underline;text-underline-offset:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:10px;z-index:4}
+header{background:var(--pine);color:white}.bar,.wrap{width:min(1180px,calc(100% - 72px));margin:auto}.bar{min-height:75px;display:flex;gap:34px;align-items:center}.brand{text-decoration:none;font:700 32px/1 var(--serif);letter-spacing:-1.2px;white-space:nowrap}.brand em{color:var(--lime);font-weight:normal}nav{display:flex;gap:4px;flex-wrap:wrap}nav a,.role{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border-radius:5px;font-size:14px}nav a[aria-current=page],nav a:hover{background:#2a5147}.role{margin-left:auto;gap:8px;border:1px solid #749082;white-space:nowrap}.role:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}main{min-height:76vh;padding:42px 0 65px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12}h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.035em}h2{font-size:clamp(26px,3vw,35px);letter-spacing:-.025em}h3{font-size:24px}.muted,.meta{color:var(--mid)}.meta{font-size:14px}.intro{margin:14px 0 26px;max-width:62ch;color:var(--mid)}.row,.barline,.actions,.chiprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.barline{justify-content:space-between}.introhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:28px}.introhead .intro{margin-bottom:0}.pill{display:inline-flex;gap:6px;align-items:center;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--pale);color:var(--pine)}.pill.gold{color:#6b461d;background:#f8ead1}.pill.gray{color:#4c5364;background:#e6e8ef}.hero{padding:34px clamp(22px,5vw,65px);background:#e5ecd7;display:flex;justify-content:space-between;gap:20px;align-items:center;border-radius:12px;margin-bottom:25px;overflow:hidden}.hero h1{max-width:10em}.hero p{margin-top:12px}.hero svg{width:20%;min-width:120px;max-height:125px;color:var(--pine)}.filter,.panel{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--white)}.filter{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:650;min-width:0}.field input,.field select,.field textarea{font-weight:400;background:white;border:1px solid #a6b3a5;color:var(--ink);width:100%;border-radius:5px;min-height:46px;padding:10px 12px}.field textarea{resize:vertical;min-height:95px}.field small{font-weight:400;color:var(--mid);font-size:13px}.results{margin:28px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.obj{display:block;border:1px solid var(--line);border-radius:10px;background:var(--white);text-decoration:none;overflow:hidden;transition:transform .15s}.obj:hover{transform:translateY(-3px);text-decoration:none}.media{display:grid;place-items:center;background:#dce8e9;min-height:155px;overflow:hidden}.media svg{width:100%;height:165px}.media img{width:100%;height:190px;object-fit:cover}.tone2{background:#e4e6cd}.tone3{background:#eee2cf}.details{padding:17px 20px}.details h3{margin:10px 0 5px}.details .arrow{float:right;color:var(--mid);font:24px var(--serif)}.crumb{display:inline-flex;color:var(--mid);margin-bottom:18px;text-underline-offset:4px}.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,.9fr);gap:24px;align-items:start}.stack{display:grid;gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{display:grid;gap:16px}.panel header{color:inherit;background:none}.note{padding:18px;background:var(--pale);border-radius:8px;font-size:15px}.empty{padding:36px 20px;text-align:center;border:1px dashed var(--line);border-radius:10px}.empty p{margin:8px 0 14px}.giant .media{border-radius:10px;min-height:285px}.giant svg,.giant img{height:280px}.data{display:grid;grid-template-columns:10em minmax(0,1fr);margin:0;gap:10px}.data dt{color:var(--mid)}.data dd{margin:0;overflow-wrap:anywhere}.choice{display:flex;align-items:center;gap:7px}.rule{border:0;border-top:1px solid var(--line);width:100%}.list{list-style:none;margin:0;padding:0}.list li{padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.list li:first-child{border:0}.list strong{display:block}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.kpi{padding:18px;background:var(--pale);border-radius:8px}.kpi strong{display:block;font:44px var(--serif)}.track{height:10px;background:var(--paper);border-radius:8px;overflow:hidden}.track span{display:block;height:100%;background:var(--pine)}.notice:not(:empty){padding:13px 18px;border-radius:7px;background:#e2efcf;margin:0 0 18px}.status{min-height:1px}.profile{max-width:620px;margin:0 auto}.profile .panel{padding:clamp(20px,5vw,42px)}footer{border-top:1px solid var(--line);padding:19px 0;color:var(--mid);font-size:13px}.hide{display:none!important}main:focus{outline:0}.break{overflow-wrap:anywhere}
+@media(max-width:860px){.bar,.wrap{width:calc(100% - 36px)}.bar{gap:10px;flex-wrap:wrap;padding:13px 0}.bar nav{order:3;width:100%}.filter{grid-template-columns:1fr 1fr}.grid{gap:10px}.split{grid-template-columns:1fr 1fr}.details{padding:12px}.hero{padding:24px}.role{margin-left:auto}}
+@media(max-width:620px){.bar,.wrap{width:calc(100% - 28px)}main{padding:24px 0 44px}.bar nav{gap:0}.bar nav a{font-size:13px;padding:7px 10px}.hero svg{display:none}.filter{padding:14px}.filter .field:first-child{grid-column:1/-1}.filter{grid-template-columns:1fr}.grid,.split,.two,.cols{grid-template-columns:1fr}.grid{gap:15px}.introhead{display:grid;align-items:start}.introhead .btn{justify-self:start}.data{grid-template-columns:6em 1fr}.panel{padding:16px}.list li{align-items:flex-start;flex-wrap:wrap}.hero{padding:24px 17px}.obj .media svg{height:160px}.brand{font-size:28px}.role{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Mobile navigation uses the same destinations and role checks as the desktop menu. */
+.nav-icon, .filter-toggle { display: none; }
+.filter-options { display: contents; }
+
+@media (max-width: 620px) {
+  html { scroll-padding-bottom: 94px; }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .bar, .wrap { width: calc(100% - 36px); }
+  .bar { min-height: 63px; padding: 8px 0; flex-wrap: nowrap; }
+  .brand { font-size: 30px; }
+  header .role { padding: 7px 13px; font-size: 12px; min-height: 44px; }
+  .bar nav {
+    position: fixed; z-index: 10; inset: auto 0 0; width: 100%;
+    display: flex; flex-wrap: nowrap; align-items: stretch; gap: 3px;
+    padding: 5px max(8px, env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line); background: var(--white); color: var(--pine);
+  }
+  .bar nav a {
+    flex: 1; min-width: 0; min-height: 53px; display: grid;
+    place-content: center; justify-items: center; gap: 2px; padding: 3px;
+    font-size: 11px; line-height: 1.35; font-weight: 600; color: var(--mid);
+    border-radius: 10px; white-space: nowrap;
+  }
+  .bar nav a:hover { background: var(--pale); }
+  .bar nav a[aria-current] { color: var(--pine); background: #e6eddd; font-weight: 750; }
+  .nav-icon { display: inline-block; height: 22px; width: 22px; }
+  main.wrap { padding: 24px 0 32px; }
+  .hero {
+    margin: -24px -18px 20px; border-radius: 0; background: var(--pine); color: white;
+    position: relative; isolation: isolate; overflow: hidden; align-items: end;
+    padding: 24px 20px 30px; min-height: 166px;
+  }
+  .hero > div { z-index: 1; }
+  .hero h1 { max-width: 8ch; font-size: clamp(44px, 12vw, 60px); line-height: .98; }
+  .hero p { max-width: 26ch; color: #e7efdf; font-size: 14px; line-height: 1.45; }
+  .hero > svg {
+    display: block; position: absolute; right: -18px; top: 12px; width: 35%;
+    height: 104px; color: var(--lime); opacity: .7; transform: rotate(-12deg);
+  }
+  .filter {
+    grid-template-columns: minmax(0,1fr) auto; align-items: end;
+    padding: 0; border: 0; background: transparent; gap: 12px 8px;
+  }
+  .filter .field:first-child { grid-column: auto; }
+  .filter-toggle {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 47px; min-width: 46px;
+    padding: 9px; border: 1px solid #a6b3a5; background: var(--white); font-size: 14px;
+  }
+  .filter-toggle svg { width: 17px; height: 17px; }
+  .filter-toggle[aria-expanded="true"] { color: white; background: var(--pine); }
+  .filter-options {
+    display: none; grid-column: 1/-1; gap: 12px;
+    padding: 14px; border-radius: 10px; background: #e9eee4;
+  }
+  .filter[data-expanded="true"] .filter-options { display: grid; }
+  .field input, .field select, .field textarea { font-size: 16px; min-height: 47px; }
+  .results { margin-top: 25px; }
+  .results h2 { font-size: 25px; }
+  .grid { display: block; }
+  .obj {
+    display: grid; align-items: stretch; grid-template-columns: 104px minmax(0,1fr);
+    gap: 14px; padding: 13px 0; border: 0; border-top: 1px solid var(--line);
+    border-radius: 0; background: transparent;
+  }
+  .obj:last-child { border-bottom: 1px solid var(--line); }
+  .obj:active { background: var(--pale); }
+  .obj .media { min-height: 95px; border-radius: 9px; }
+  .obj .media svg, .obj .media img { width: 100%; height: 99px; }
+  .details { padding: 0 2px 0 0; align-self: center; }
+  .details h3 { margin: 5px 0 2px; font-size: 23px; line-height: 1.1; overflow-wrap: anywhere; }
+  .details .arrow { margin-left: 6px; font-size: 17px; }
+  .details .meta { font-size: 13px; }
+  .details .pill { padding: 2px 8px; }
+  .introhead { gap: 12px; margin-bottom: 20px; }
+  .introhead h1 { font-size: clamp(34px, 10vw, 44px); }
+  .introhead .intro { margin-top: 8px; font-size: 15px; }
+  .crumb { margin-bottom: 10px; min-height: 44px; align-items: center; }
+  .giant .media { min-height: 180px; }
+  .giant .media svg, .giant .media img { height: 190px; }
+  .split { gap: 14px; }
+  .stack { gap: 12px; }
+  .panel { border-radius: 12px; gap: 14px; }
+  .panel h2 { font-size: 26px; }
+  .panel .actions { row-gap: 9px; }
+  form .actions > .primary { flex: 1; }
+  .cols { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .kpi { font-size: 12px; padding: 12px 8px; text-align: center; }
+  .kpi strong { font-size: 30px; }
+  .empty { padding: 22px 12px; }
+  footer .wrap { align-items: start; gap: 4px; flex-direction: column; }
+  @media (prefers-reduced-motion: no-preference) {
+    main.page-enter { animation: open-view 180ms cubic-bezier(.22,.8,.28,1); }
+    .filter[data-expanded="true"] .filter-options { animation: open-view 145ms ease-out; }
+    @keyframes open-view { from { opacity: .85; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  }
+}
+</style></head><body><a class="skip" href="#content">Saltar al contenido</a><header><div class="bar"><a id="brand" class="brand" href="#catalogo" aria-label="FindIt, inicio">Find<em>It</em></a><nav id="nav" aria-label="Navegación principal"></nav><a href="#acceso" class="role" id="role">Estudiante</a></div></header><main id="content" class="wrap" tabindex="-1"></main><footer><div class="wrap barline"><span>FindIt · Objetos perdidos y encontrados</span><span>Prototipo local con datos de ejemplo</span></div></footer>
+<script>
+'use strict';
+const main=document.querySelector('main');
+const escapeText=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const seed={role:'Estudiante',reports:[
+{id:1,name:'Mochila azul',kind:'Encontrado',category:'Accesorios',place:'Biblioteca',date:'2026-12-04',details:'Mochila azul de tela encontrada cerca de las mesas de lectura.',art:1,state:'Publicado',owner:'Estudiante B'},
+{id:2,name:'Termo verde',kind:'Perdido',category:'Uso personal',place:'Cafetería',date:'2026-12-03',details:'Termo de acero verde con tapa de rosca. Lo dejé en una mesa durante el almuerzo.',art:2,state:'Publicado',owner:'Estudiante A'},
+{id:3,name:'Llaves',kind:'Encontrado',category:'Accesorios',place:'Pabellón A',date:'2026-12-03',details:'Juego de llaves hallado al lado de la entrada principal.',art:3,state:'Publicado',owner:'Estudiante C'},
+{id:4,name:'Cuaderno de apuntes',kind:'Encontrado',category:'Papelería',place:'Biblioteca',date:'2026-12-04',details:'Cuaderno de tapa dura hallado en el segundo piso.',art:0,state:'Pendiente',owner:'Estudiante A'}
+],claims:[],people:[{name:'Estudiante A',status:'Activo'},{name:'Estudiante B',status:'Activo'},{name:'Estudiante C',status:'Activo'}]};
+let db=structuredClone(seed);try{const saved=JSON.parse(sessionStorage.getItem('findit.demo.v1'));if(saved?.reports&&saved?.people&&saved?.claims)db=saved}catch{}
+function save(){try{sessionStorage.setItem('findit.demo.v1',JSON.stringify(db));}catch{}}
+const filters={query:'',kind:'',category:'',place:''};
+let message='';
+const student='Estudiante A';
+const admin=()=>db.role==='Administración';
+const active=()=>db.people.find(p=>p.name===student)?.status==='Activo';
+const adminRoutes=['moderacion','entrega','usuarios','estadisticas'];
+const date=v=>new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short'}).format(new Date(v+'T12:00:00'));
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const opts=(xs,sel)=>xs.map(x=>'<option '+(sel===x?'selected ':'')+'value="'+escapeText(x)+'">'+escapeText(x)+'</option>').join('');
+const pill=s=>'<span class="pill '+(['Pendiente','Perdido','Pendiente de revisión'].includes(s)?'gold':['Rechazado','Suspendido'].includes(s)?'gray':'')+'">'+escapeText(s)+'</span>';
+const goto=(page,note='')=>{message=note;if(location.hash.slice(1)===page)render();else location.hash=page;};
+const link=(page,label,cls='btn primary')=>'<a class="'+cls+'" href="#'+page+'">'+label+'</a>';
+const heading=(title,desc,action='')=>'<div class="introhead"><div><h1>'+title+'</h1><p class="intro">'+desc+'</p></div>'+action+'</div>';
+const empty=(title,desc,action='')=>'<div class="empty"><h3>'+title+'</h3><p class="muted">'+desc+'</p>'+action+'</div>';
+const art=[
+'<g stroke="#63726c" stroke-width="4" fill="#e4e2ca"><rect x="90" y="29" width="99" height="117" rx="4"/><path d="M102 29v117M116 60h48M116 72h40"/></g>',
+'<g stroke="#213c4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M124 45v-9c0-16 32-16 32 0v9" fill="none"/><path d="M114 55c-18 1-26 30-26 75l10 9 8-28M167 54c19 2 25 34 24 74l-12 12-7-26" fill="#68899b"/><path d="M99 75q0-34 34-36h16q31 0 34 36l4 57q1 18-21 19h-52q-20 0-19-19z" fill="#507a93"/><path d="M104 78q1-28 27-29h18q21 0 25 19" fill="none" stroke="#a5c5cf"/><rect x="107" y="93" width="64" height="43" rx="12" fill="#40677e"/><path d="M114 108h50m-8 0v8" fill="none" stroke="#c2d8dc"/></g>',
+'<g transform="rotate(11 140 88)" stroke="#384c3b" stroke-width="4"><path d="M121 30q19-6 38 0v19h-38z" fill="#b2b59a"/><path d="M122 47q-7 5-7 15v75q0 12 12 13h25q12-1 12-13V62q0-10-7-15z" fill="#758b62"/><path d="M124 68v61" stroke="#abb79c" stroke-linecap="round"/><path d="M119 52h43" fill="none"/><rect x="117" y="34" width="46" height="11" rx="3" fill="#485b45"/></g>',
+'<g transform="rotate(17 140 85)" stroke="#6d654d" stroke-width="4" stroke-linejoin="round"><ellipse cx="129" cy="53" rx="28" ry="21" fill="none"/><path d="M112 75q-20-1-20 16t19 17l0 33 7 7 7-7-4-5 4-5-4-5v-19q12-3 12-16t-21-16z" fill="#cbbb86"/><path d="M155 61q-14-8-22 4t4 21l24 36 11 0 2-10-7-2 1-8-6-1-11-17q12-13 4-23z" fill="#b4b9b0"/><circle cx="111" cy="88" r="5" fill="#eee2cf"/><circle cx="144" cy="72" r="4" fill="#eee2cf"/></g>'
+];
+function media(r){const index=art[r.art]?r.art:0;return '<div class="media tone'+index+'">'+(r.photo?'<img alt="Foto del objeto" src="'+escapeText(r.photo)+'">':'<svg aria-label="Ilustración de referencia" role="img" viewBox="0 0 280 176">'+art[index]+'</svg>')+'</div>'}
+function card(r){return '<a class="obj" href="#detalle/'+r.id+'">'+media(r)+'<div class="details">'+pill(r.kind)+'<h3>'+escapeText(r.name)+' <span class="arrow" aria-hidden="true">↗</span></h3><p class="meta">'+escapeText(r.place)+' · '+date(r.date)+'</p></div></a>'}
+const categories=['Accesorios','Uso personal','Papelería','Tecnología','Otros'];
+const places=['Biblioteca','Cafetería','Pabellón A','Laboratorio','Otro'];
+function catalog(){return '<div class="hero"><div><h1>Objetos del campus</h1><p>Busca un objeto perdido o avisa a quien lo está buscando.</p></div><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="69" cy="48" r="32"/><circle cx="69" cy="48" r="24"/><path d="m91 72 40 34 6-8-41-33M11 48h18m82 0h17M69 0v10m0 76v15"/></g></svg></div><div class="filter" data-expanded="'+filtersOpen+'"><label class="field">Buscar objeto<input type="search" id="query" placeholder="Por ejemplo, mochila" value="'+escapeText(filters.query)+'"></label><button type="button" class="filter-toggle" aria-controls="mobile-filters" aria-expanded="'+filtersOpen+'" data-act="filtros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg><span>Filtros</span></button><div class="filter-options" id="mobile-filters">'+[['kind','Tipo',['Encontrado','Perdido']],['category','Categoría',categories],['place','Ubicación',places]].map(([k,l,v])=>'<label class="field">'+l+'<select id="'+k+'"><option value="">Todas las opciones</option>'+opts(v,filters[k])+'</select></label>').join('')+'</div></div><div id="results" aria-live="polite"></div>'}
+function results(){syncFilterButton();const items=db.reports.filter(r=>r.state==='Publicado'&&(!filters.kind||filters.kind===r.kind)&&(!filters.category||filters.category===r.category)&&(!filters.place||filters.place===r.place)&&normalize(r.name+' '+r.place).includes(normalize(filters.query.trim())));document.querySelector('#results').innerHTML='<div class="barline results"><h2>Reportes publicados</h2><span class="meta">'+items.length+' '+(items.length===1?'resultado':'resultados')+'</span></div>'+(items.length?'<div class="grid">'+items.map(card).join('')+'</div>':empty('Sin coincidencias','Prueba otro nombre o amplía los filtros.','<button class="secondary" data-act="limpiar">Quitar filtros</button>'))}
+
+const field=(name,label,control,help='')=>'<label class="field">'+label+control+(help?'<small>'+help+'</small>':'')+'</label>';
+const act=(id,label,cls='secondary',num='')=>'<button type="button" class="'+cls+'" data-act="'+id+'" data-id="'+num+'">'+label+'</button>';
+const back=(route,text)=>link(route,'← '+text,'crumb');
+function detail(r){const canRequest=active()&&r.state==='Publicado'&&r.owner!==student&&!admin();const own=r.owner===student&&!admin();const claim=db.claims.find(c=>c.item===r.id&&c.user===student&&c.state!=='Rechazado');
+return back(admin()?'moderacion':'catalogo',admin()?'Volver a moderación':'Volver al catálogo')+heading(escapeText(r.name),escapeText(r.place)+' · '+date(r.date))+ '<div class="split"><div class="giant stack">'+media(r)+'<div class="panel"><h2>Descripción</h2><p class="break">'+escapeText(r.details)+'</p></div></div><aside class="panel"><div class="chiprow">'+pill(r.kind)+pill(r.state)+'</div><h2>Ficha del objeto</h2><dl class="data"><dt>Categoría</dt><dd>'+escapeText(r.category)+'</dd><dt>Ubicación</dt><dd>'+escapeText(r.place)+'</dd><dt>Fecha</dt><dd>'+date(r.date)+'</dd></dl><hr class="rule">'+(canRequest?(claim?link('reportes','Ver mi solicitud'):link('reclamo/'+r.id,r.kind==='Encontrado'?'Solicitar recuperación':'Avisar que lo encontré')):own?link('reportes','Ver mis reportes','btn secondary'):'')+'</aside></div>'}
+function claimPage(r){return back('detalle/'+r.id,'Volver al detalle')+heading(r.kind==='Encontrado'?'Solicitar recuperación':'Avisar del hallazgo','La información que envíes se usará para comprobar la coincidencia.')+'<div class="split"><form id="claim" class="panel"><h2>'+escapeText(r.name)+'</h2>'+field('proof','Detalle privado','<textarea name="proof" minlength="8" maxlength="400" required placeholder="Describe un rasgo que no aparezca en la ficha pública."></textarea>','Usa un dato ficticio durante la prueba. Evita nombres, teléfonos y documentos.')+'<div class="actions"><button class="primary">Enviar solicitud</button>'+link('detalle/'+r.id,'Cancelar','link')+'</div></form><aside class="panel"><h3>Qué ocurre después</h3><p>La persona que revise tu solicitud comparará la evidencia. Puedes consultar la respuesta en Mis reportes.</p></aside></div>'}
+function publish(){return heading('Publicar un objeto','Completa los datos que permitirán reconocerlo en el campus.')+'<div class="split"><form id="publish" class="panel"><h2>Datos del reporte</h2><div class="two">'+field('kind','Tipo','<select name="kind">'+opts(['Perdido','Encontrado'])+'</select>')+field('category','Categoría','<select name="category">'+opts(categories)+'</select>')+'</div>'+field('name','Nombre del objeto','<input name="name" maxlength="70" required placeholder="Por ejemplo, mochila azul">')+'<div class="two">'+field('place','Ubicación','<select name="place">'+opts(places)+'</select>')+field('date','Fecha del hecho','<input type="date" name="date" max="'+new Date().toLocaleDateString('sv-SE')+'" required>')+'</div>'+field('details','Descripción visible','<textarea name="details" required maxlength="400" placeholder="Describe únicamente las características públicas."></textarea>')+field('photo','Fotografía opcional','<input name="photo" type="file" accept="image/jpeg,image/png,image/webp">','JPG, PNG o WebP de hasta 1 MB. Usa una imagen de prueba.')+'<div class="actions"><button class="primary">Enviar a revisión</button>'+link('catalogo','Cancelar','link')+'</div></form><aside class="panel"><h3>Reserva un detalle</h3><p>Guarda una característica que solo la persona propietaria pueda reconocer. Te servirá para verificar una solicitud.</p><hr class="rule"><p class="meta">Una publicación aprobada aparecerá en el catálogo.</p></aside></div>'}
+function reportList(rs){return '<ul class="list">'+rs.map(r=>'<li><div><strong>'+escapeText(r.name)+'</strong><span class="meta">'+escapeText(r.place)+' · '+date(r.date)+'</span></div><div class="row">'+pill(r.state)+link('detalle/'+r.id,'Ver ficha','link')+'</div></li>').join('')+'</ul>'}
+function reports(){const mine=db.reports.filter(r=>r.owner===student);const claims=db.claims.filter(c=>c.user===student);return heading('Mis reportes','Consulta tus publicaciones y el estado de tus solicitudes.',link('publicar','Publicar objeto','btn primary'))+'<div class="stack"><section class="panel"><h2>Objetos reportados</h2>'+reportList(mine)+'</section><section class="panel"><h2>Solicitudes de recuperación</h2>'+(claims.length?'<ul class="list">'+claims.map(c=>'<li><div><strong>'+escapeText(db.reports.find(r=>r.id===c.item)?.name)+'</strong><span class="meta">Solicitud privada</span></div>'+pill(c.state)+'</li>').join('')+'</ul>':empty('Aún no hay solicitudes','Si reconoces un objeto en el catálogo, abre su ficha para solicitarlo.',link('catalogo','Explorar catálogo','btn secondary')))+'</section></div>'}
+function auth(){return '<div class="profile">'+heading('Acceder a FindIt','Elige una cuenta de prueba para recorrer el sitio con ese rol.')+'<form id="access" class="panel"><h2>Cuenta de demostración</h2>'+field('role','Perfil','<select name="role">'+opts(['Estudiante','Administración'],db.role)+'</select>')+'<p class="note">Los cambios se simulan en esta sesión. Puedes cambiar de perfil para revisar la solicitud desde administración.</p><button class="primary">Entrar con este perfil</button></form></div>'}
+function moderation(){const queue=db.reports.filter(r=>r.state==='Pendiente');const claims=db.claims.filter(c=>c.state==='Pendiente');return heading('Moderación','Revisa qué se publica y comprueba los reclamos pendientes.')+'<div class="stack"><section class="panel"><div class="barline"><h2>Publicaciones</h2>'+pill(queue.length+' pendientes')+'</div>'+(queue.length?'<ul class="list">'+queue.map(r=>'<li><div><strong>'+escapeText(r.name)+'</strong><span class="meta">'+escapeText(r.place)+' · '+escapeText(r.kind)+'</span><p class="break">'+escapeText(r.details)+'</p></div><div class="actions">'+act('approve','Aprobar','primary',r.id)+act('reject','Rechazar','secondary',r.id)+'</div></li>').join('')+'</ul>':empty('Bandeja al día','Las nuevas publicaciones aparecerán aquí.'))+'</section><section class="panel"><div class="barline"><h2>Solicitudes privadas</h2>'+pill(claims.length+' pendientes')+'</div>'+(claims.length?'<ul class="list">'+claims.map(c=>'<li><div><strong>'+escapeText(db.reports.find(r=>r.id===c.item)?.name)+'</strong><p class="break">'+escapeText(c.proof)+'</p><span class="meta">Solicitante · '+escapeText(c.user)+'</span></div><div class="actions">'+act('accept','Aceptar evidencia','primary',c.id)+act('deny','Rechazar solicitud','secondary',c.id)+'</div></li>').join('')+'</ul>':empty('Sin solicitudes pendientes','Los detalles privados de nuevas solicitudes se revisan en esta bandeja.'))+'</section></div>'}
+function delivery(){const accepted=db.claims.filter(c=>c.state==='Aceptado');const returned=db.claims.filter(c=>c.state==='Devuelto');return heading('Entregas','Registra la devolución después de comprobar la entrega física.')+'<div class="stack"><section class="panel"><h2>Por confirmar</h2>'+(accepted.length?'<ul class="list">'+accepted.map(c=>'<li><div><strong>'+escapeText(db.reports.find(r=>r.id===c.item)?.name)+'</strong><span class="meta">Solicitud aceptada · '+escapeText(c.user)+'</span></div>'+act('return','Confirmar devolución','primary',c.id)+'</li>').join('')+'</ul>':empty('Sin entregas por confirmar','Las solicitudes aceptadas en Moderación aparecen aquí.',link('moderacion','Revisar solicitudes','btn secondary')))+'</section><section class="panel"><h2>Devoluciones confirmadas</h2>'+(returned.length?reportList(db.reports.filter(r=>returned.some(c=>c.item===r.id))):'<p class="muted">Aún no se registraron devoluciones.</p>')+'</section></div>'}
+function users(){return heading('Usuarios','Consulta las cuentas del campus y administra su participación.')+'<section class="panel"><h2>Cuentas de estudiantes</h2><ul class="list">'+db.people.map((p,i)=>'<li><div><strong>'+escapeText(p.name)+'</strong><span class="meta">Comunidad estudiantil</span></div><div class="actions">'+pill(p.status)+act('toggle',p.status==='Activo'?'Suspender':'Reactivar','secondary',i)+'</div></li>').join('')+'</ul></section>'}
+function stats(){const counts=['Publicado','Pendiente','Rechazado','Recuperado'].map(s=>[s,db.reports.filter(r=>r.state===s).length]);return heading('Estadísticas','Resumen de publicaciones, solicitudes y recuperaciones de la sesión.')+'<div class="stack"><div class="cols">'+[['Reportes',db.reports.length],['Solicitudes',db.claims.length],['Recuperados',counts[3][1]]].map(([s,n])=>'<div class="kpi">'+s+'<strong>'+n+'</strong></div>').join('')+'</div><section class="panel"><h2>Estado de las publicaciones</h2>'+counts.map(([s,n])=>'<div><div class="barline"><span>'+s+'</span><strong>'+n+'</strong></div><div class="track"><span style="width:'+100*n/db.reports.length+'%"></span></div></div>').join('')+'</section></div>'}
+const menuIcons={
+  catalogo:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/>',
+  publicar:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8m-4-4h8"/>',
+  reportes:'<path d="M7 3h8l3 3v15H7zM10 10h5m-5 4h5"/>',
+  moderacion:'<path d="m12 3 8 3v5c0 4-3 7-8 10-5-3-8-6-8-10V6z"/><path d="m8 12 2.5 2.5 5.5-6"/>',
+  entrega:'<path d="m3 8 9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5m-9 5v9"/>',
+  usuarios:'<circle cx="9" cy="8" r="3"/><path d="M3 19v-2a6 6 0 0 1 12 0v2m1-14a3 3 0 0 1 0 6m2 3c2 0 3 2 3 4"/>',
+  estadisticas:'<path d="M4 3v17h17M8 16v-4m5 4V7m5 9v-7"/>'
+};
+function navIcon(route){
+  return '<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+menuIcons[route]+'</svg>';
+}
+let lastRoute='',filtersOpen=false;
+function syncFilterButton(){
+  const label=document.querySelector('.filter-toggle span');
+  if(!label)return;
+  const count=['kind','category','place'].filter(key=>filters[key]).length;
+  label.textContent=count?'Filtros ('+count+')':'Filtros';
+}
+function render(){const [route='catalogo',id]=location.hash.slice(1).split('/');const page=route||'catalogo';const r=db.reports.find(x=>x.id===Number(id));const menu=admin()?[['moderacion','Moderación'],['entrega','Entregas'],['usuarios','Usuarios'],['estadisticas','Estadísticas']]:[['catalogo','Catálogo'],['publicar','Publicar'],['reportes','Mis reportes']];const section=['detalle','reclamo'].includes(page)?(admin()?'moderacion':'catalogo'):page;document.querySelector('#nav').innerHTML=menu.map(([path,label])=>'<a href="#'+path+'" '+(section===path?'aria-current="'+(page===path?'page':'location')+'"':'')+'>'+navIcon(path)+label+'</a>').join('');document.querySelector('#brand').href=admin()?'#moderacion':'#catalogo';document.querySelector('#role').textContent=db.role+' · Cambiar perfil';
+let body;if(page==='acceso')body=auth();else if((adminRoutes.includes(page)&&!admin())||(!adminRoutes.includes(page)&&page!=='detalle'&&admin()))body=empty('Vista de otro perfil','Cambia el perfil de prueba para acceder a esta sección.',link('acceso','Cambiar perfil'));else if(page==='catalogo')body=catalog();else if(page==='detalle'&&r&&(admin()||r.state==='Publicado'||r.owner===student))body=detail(r);else if(page==='reclamo'&&r&&r.state==='Publicado'&&r.owner!==student&&active()&&!db.claims.some(c=>c.item===r.id&&c.user===student&&c.state!=='Rechazado'))body=claimPage(r);else if(page==='publicar'&&active())body=publish();else if(page==='publicar')body=empty('Cuenta suspendida','El perfil de administración puede revisar el estado de la cuenta.');else if(page==='reportes')body=reports();else if(page==='moderacion')body=moderation();else if(page==='entrega')body=delivery();else if(page==='usuarios')body=users();else if(page==='estadisticas')body=stats();else body=empty('Vista no disponible','Vuelve al inicio para continuar.',link(admin()?'moderacion':'catalogo','Ir al inicio'));
+if(lastRoute!==location.hash){
+  main.classList.remove('page-enter');
+  void main.offsetWidth;
+  main.classList.add('page-enter');
+  lastRoute=location.hash;
+}
+main.innerHTML='<div class="notice" role="status">'+escapeText(message)+'</div>'+body;message='';if(document.querySelector('#results'))results();document.title=(main.querySelector('h1,h2,h3')?.textContent||'Inicio')+' · FindIt';main.focus({preventScroll:true});window.scrollTo(0,0);}
+document.addEventListener('input',e=>{if(Object.hasOwn(filters,e.target.id)){filters[e.target.id]=e.target.value;results()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const action=b.dataset.act;const id=Number(b.dataset.id);
+if(action==='filtros'){
+  filtersOpen=!filtersOpen;
+  b.setAttribute('aria-expanded',String(filtersOpen));
+  b.closest('.filter').dataset.expanded=String(filtersOpen);
+  return;
+}
+if(action==='limpiar'){Object.keys(filters).forEach(k=>filters[k]='');render();return}if(!admin())return;
+const r=db.reports.find(x=>x.id===id);const c=db.claims.find(x=>x.id===id);
+if((action==='approve'||action==='reject')&&r?.state==='Pendiente'){r.state=action==='approve'?'Publicado':'Rechazado';message='Reporte actualizado.'}
+if((action==='accept'||action==='deny')&&c?.state==='Pendiente'){c.state=action==='accept'?'Aceptado':'Rechazado';message=action==='accept'?'Solicitud aceptada. Puedes confirmar la devolución en Entregas.':'Solicitud rechazada.'}
+if(action==='return'&&c?.state==='Aceptado'){c.state='Devuelto';db.reports.find(x=>x.id===c.item).state='Recuperado';message='Devolución confirmada. El objeto figura como recuperado.'}
+if(action==='toggle'&&db.people[id]){db.people[id].status=db.people[id].status==='Activo'?'Suspendido':'Activo';message='Estado de la cuenta actualizado.'}save();render()});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const vals=Object.fromEntries(new FormData(f));if(f.id==='access'){db.role=vals.role;save();goto(admin()?'moderacion':'catalogo','Perfil de prueba activo.');return}if(admin()||!active())return;
+if(f.id==='claim'){const item=Number(location.hash.split('/')[1]);if(!vals.proof.trim()||db.claims.some(c=>c.item===item&&c.user===student&&c.state!=='Rechazado'))return;db.claims.unshift({id:Date.now(),item,proof:vals.proof.trim(),user:student,state:'Pendiente'});save();goto('reportes','Solicitud enviada. Puedes seguir su estado aquí.')}
+if(f.id==='publish'){if(!vals.name.trim()||!vals.details.trim()){document.querySelector('.notice').textContent='Completa el nombre y la descripción del objeto.';return}let photo='';if(vals.photo?.size){if(vals.photo.size>1000000||!['image/jpeg','image/png','image/webp'].includes(vals.photo.type)){document.querySelector('.notice').textContent='Elige una foto JPG, PNG o WebP de hasta 1 MB.';f.elements.photo.focus();return}const reader=new FileReader();const result=new Promise((resolve,reject)=>{reader.onload=()=>resolve(reader.result);reader.onerror=reject});reader.readAsDataURL(vals.photo);try{photo=await result}catch{document.querySelector('.notice').textContent='No se pudo leer la foto. Selecciona otra.';return}}
+db.reports.unshift({id:Date.now(),name:vals.name.trim(),kind:vals.kind,category:vals.category,place:vals.place,date:vals.date,details:vals.details.trim(),art:0,photo,state:'Pendiente',owner:student});save();goto('reportes','Reporte enviado a moderación.')}
+});
+document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus()};window.addEventListener('hashchange',render);render();
+</script>
+<style>
+#messenger {position:fixed;right:20px;bottom:20px;z-index:15;color:#123e34}
+#messenger[hidden],#messenger [hidden]{display:none}
+#chatBubble {border-radius:50%;width:58px;height:58px;background:#123e34;color:white;box-shadow:0 4px 18px #0003;float:right}
+#chatBox {background:white;border:1px solid #bdcdbf;border-radius:16px;width:340px;box-shadow:0 12px 40px #123e3433;overflow:hidden;margin-bottom:8px}
+#chatHead {background:#123e34;color:white;padding:8px 14px;display:flex;align-items:center;justify-content:space-between}
+#chatHead button {color:white}
+#threads button {display:block;width:100%;text-align:left;border-bottom:1px solid #ddd}
+#messages {padding:12px;min-height:100px;max-height:35vh;overflow:auto;overflow-wrap:anywhere}
+#messages p {background:#e5efdf;padding:8px;border-radius:10px;margin:5px}
+#composer {display:flex;gap:4px;padding:8px}#composer input {min-width:0;flex:1}
+@media(max-width:740px){#messenger{bottom:82px;right:14px}#chatBox{position:fixed;inset:0;margin:0;width:auto;border-radius:0;display:flex;flex-direction:column}#messages{max-height:none;flex:1}#composer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+</style>
+<aside id="messenger" aria-label="Mensajes privados">
+<div id="chatBox" hidden>
+<div id="chatHead"><button id="chatBack" aria-label="Ver conversaciones">‹</button><strong id="chatTitle"></strong><button id="chatHide" aria-label="Minimizar chat">−</button></div>
+<div id="threads"></div><div id="messages" aria-live="polite"></div>
+<form id="composer"><input aria-label="Mensaje privado" maxlength="500" placeholder="Escribe un mensaje"><button class="primary">Enviar</button></form></div>
+<button id="chatBubble" aria-label="Abrir conversaciones" aria-expanded="false"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h18v14H9l-6 5z"/></svg></button></aside>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id), box=el('chatBox'), bubble=el('chatBubble'), list=el('threads'), log=el('messages'), form=el('composer'), input=form.querySelector('input');
+ const threads=new Map(), mobile=matchMedia('(max-width:740px)');
+ let current=null;
+ function thread(r){if(!threads.has(r.id))threads.set(r.id,{name:r.name,owner:r.owner,messages:[],draft:'Hola, creo que este objeto es mío. ¿Todavía lo tienes?'});return threads.get(r.id)}
+ function open(id){
+   if(current!==null)threads.get(current).draft=input.value;
+   current=id;box.hidden=false;bubble.setAttribute('aria-expanded','true');
+   const inbox=id===null;
+   list.hidden=!inbox;log.hidden=inbox;form.hidden=inbox;el('chatBack').hidden=inbox;
+   el('chatTitle').textContent=inbox?'Conversaciones':threads.get(id).name;
+   if(inbox){list.replaceChildren();for(const [key,t] of threads){const b=document.createElement('button');b.textContent=t.name+' · '+t.owner;b.onclick=()=>open(key);list.append(b)}}else{
+     const t=threads.get(id);log.replaceChildren();for(const message of t.messages){const p=document.createElement('p');p.textContent=message;log.append(p)}input.value=t.draft;log.scrollTop=log.scrollHeight;
+   }
+ }
+ function hide(){box.hidden=true;bubble.setAttribute('aria-expanded','false');bubble.focus()}
+ bubble.onclick=()=>box.hidden?open(mobile.matches?null:current??threads.keys().next().value??null):hide();
+ el('chatHide').onclick=hide;el('chatBack').onclick=()=>open(null);
+ form.onsubmit=e=>{e.preventDefault();const message=input.value.trim();if(!message||current===null)return;threads.get(current).messages.push(message);input.value='';open(current);input.focus()};
+ function sync(){const enabled=!admin()&&active()&&location.hash!=='#acceso';el('messenger').hidden=!enabled;if(!enabled){box.hidden=true;bubble.setAttribute('aria-expanded','false');return}
+   if(!threads.size){const first=db.reports.find(r=>r.state==='Publicado'&&r.owner!==student);if(first)thread(first)}
+   const action=main.querySelector('a[href^="#reclamo/"]');if(action){action.textContent='Creo que es mío';action.onclick=e=>{e.preventDefault();const r=db.reports.find(r=>r.id===Number(action.hash.split('/')[1]));if(r){thread(r);open(r.id)}}}
+ }
+ new MutationObserver(sync).observe(main,{childList:true});sync();
+})();
+</script>
+</body></html>
