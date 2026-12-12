@@ -2,6 +2,7 @@
 
 - [Aplicación en Vercel](https://project-u01er.vercel.app/)
 - [Prototipo en Figma](https://www.figma.com/design/Ynqxjey3uifCdsue1ow8RJ/FindIt)
+- [Registro de Jira y aportes por integrante](docs/jira/)
 - [Matriz de aceptación](docs/find-39-matriz-pruebas.md)
 - [Migraciones de Supabase](supabase/migrations/)
 
